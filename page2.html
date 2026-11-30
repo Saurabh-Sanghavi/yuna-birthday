@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday YUNA!</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f9dce8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+}
+
+.screen {
+    width: min(100vw, 56.25vh);
+    height: min(177.78vw, 100vh);
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    position: relative;
+    background: linear-gradient(160deg, #ffeaf2, #ffc3da, #fff0f5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.content {
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.bow {
+    font-size: 65px;
+    margin-bottom: 30px;
+}
+
+h1 {
+    color: #d94f83;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.wish {
+    color: #b84e7b;
+    font-size: 22px;
+    font-weight: bold;
+    min-height: 38px;
+    margin: 17px 0;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: 0.8s ease;
+}
+
+.wish.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.loading-section {
+    margin-top: 45px;
+    opacity: 0;
+    transition: 1s;
+}
+
+.loading-section.show {
+    opacity: 1;
+}
+
+.loading-text {
+    color: #b84e7b;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.progress-bg {
+    width: 100%;
+    height: 13px;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #f3b0cb;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ed82ad, #d94f83);
+    border-radius: 20px;
+    transition: width 0.1s linear;
+}
+
+.percent {
+    color: #d94f83;
+    margin-top: 12px;
+    font-size: 15px;
+}
+
+.footer {
+    color: #bd6e91;
+    font-size: 13px;
+    margin-top: 35px;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: absolute;
+    bottom: -40px;
+    animation: floatUp linear forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    20% { opacity: 0.8; }
+    100% {
+        transform: translateY(-110vh) rotate(40deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="screen">
+
+    <div class="content">
+
+        <div class="bow">🎀</div>
+
+        <h1>A Special Day For You!</h1>
+
+        <div id="wishes">
+
+            <div class="wish">HAPPY BIRTHDAY YUNA 🎀</div>
+
+            <div class="wish">WISHING YOU ENDLESS HAPPINESS 💗</div>
+
+            <div class="wish">MAY ALL YOUR DREAMS COME TRUE ✨</div>
+
+            <div class="wish">KEEP SMILING ALWAYS 🌸</div>
+
+            <div class="wish">YOU DESERVE ALL THE LOVE IN THE WORLD 💕</div>
+
+        </div>
+
+        <div class="loading-section" id="loadingSection">
+
+            <div class="loading-text">
+                Preparing something special for you...
+            </div>
+
+            <div class="progress-bg">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <div class="percent" id="percent">0%</div>
+
+        </div>
+
+        <div class="footer">
+            Just for you, YUNA ♡
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* SHOW WISHES ONE BY ONE */
+
+const wishes = document.querySelectorAll(".wish");
+
+wishes.forEach((wish, index) => {
+    setTimeout(() => {
+        wish.classList.add("show");
+    }, index * 2000);
+});
+
+
+/* START LOADING AFTER ALL WISHES APPEAR */
+
+const loadingStart = (wishes.length - 1) * 2000 + 2000;
+
+setTimeout(() => {
+
+    document.getElementById("loadingSection")
+    .classList.add("show");
+
+    let progress = 0;
+
+    const bar = document.getElementById("progressBar");
+    const percent = document.getElementById("percent");
+
+    const interval = setInterval(() => {
+
+        progress++;
+
+        bar.style.width = progress + "%";
+        percent.innerText = progress + "%";
+
+        if (progress >= 100) {
+
+            clearInterval(interval);
+
+            percent.innerText = "100% 💗";
+
+            setTimeout(() => {
+                window.location.href = "page3.html";
+            }, 700);
+
+        }
+
+    }, 100);
+
+}, loadingStart);
+
+
+/* FLOATING HEART ANIMATION */
+
+const emojis = ["💗", "💕", "💖", "♡", "🎀"];
+
+setInterval(() => {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML =
+        emojis[Math.floor(Math.random() * emojis.length)];
+
+    heart.style.left = Math.random() * 100 + "%";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+    const duration = 5 + Math.random() * 5;
+
+    heart.style.animationDuration = duration + "s";
+
+    document.getElementById("screen").appendChild(heart);
+
+    setTimeout(() => heart.remove(), duration * 1000);
+
+}, 400);
+
+</script>
+
+</body>
+</html>
