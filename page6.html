@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YUNA - CALL KARO</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    color: #00ff41;
+    font-family: "Courier New", monospace;
+    overflow: hidden;
+}
+
+.screen {
+    width: min(100vw, 56.25vh);
+    height: min(177.78vw, 100vh);
+    aspect-ratio: 9 / 16;
+    background: #000;
+    position: relative;
+    overflow: hidden;
+    margin: auto;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.call-text {
+    position: absolute;
+    color: #00ff41;
+    font-weight: 900;
+    font-size: 22px;
+    white-space: nowrap;
+    text-shadow: 0 0 8px #00ff41, 0 0 18px #00ff41;
+    animation: pop 0.35s ease-out;
+    pointer-events: none;
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    70% {
+        transform: scale(1.25);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.terminal {
+    display: none;
+    position: absolute;
+    inset: 0;
+    padding: 35px 22px;
+    color: #00ff41;
+    font-size: 14px;
+    line-height: 1.9;
+    overflow: hidden;
+}
+
+.heading {
+    color: #ff3333;
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 25px;
+    text-shadow: 0 0 10px red;
+}
+
+.wish-line {
+    margin: 15px 0;
+    opacity: 0;
+    animation: appear 0.7s forwards;
+    text-shadow: 0 0 7px #00ff41;
+}
+
+@keyframes appear {
+    to { opacity: 1; }
+}
+
+.cursor {
+    display: inline-block;
+    width: 8px;
+    height: 16px;
+    background: #00ff41;
+    animation: blink 0.7s infinite;
+    vertical-align: middle;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="screen">
+
+    <div class="terminal" id="terminal">
+        <div class="heading">
+            SYSTEM MESSAGE DETECTED...
+        </div>
+
+        <div id="wishes"></div>
+        <br>
+        <div id="finalMessage"></div>
+    </div>
+
+</div>
+
+<script>
+const screen = document.getElementById("screen");
+const terminal = document.getElementById("terminal");
+
+let count = 0;
+
+// CALL KARO appears at random positions
+const callInterval = setInterval(() => {
+
+    const text = document.createElement("div");
+    text.className = "call-text";
+    text.innerText = "CALL KARO";
+
+    const maxX = Math.max(0, screen.clientWidth - 125);
+    const maxY = Math.max(0, screen.clientHeight - 35);
+
+    text.style.left = Math.random() * maxX + "px";
+    text.style.top = Math.random() * maxY + "px";
+    text.style.fontSize = (16 + Math.random() * 12) + "px";
+
+    screen.appendChild(text);
+    count++;
+
+    // Stop after the screen has filled up
+    if (count >= 55) {
+        clearInterval(callInterval);
+    }
+
+}, 180);
+
+
+// After 11 seconds, clear the screen and show terminal wishes
+setTimeout(() => {
+
+    document.querySelectorAll(".call-text").forEach(el => {
+        el.remove();
+    });
+
+    terminal.style.display = "block";
+
+    const wishes = [
+        "> CONNECTION ESTABLISHED...",
+        "> HAPPY FUTURE PROTOCOL ACTIVATED...",
+        "> MAY YOUR FUTURE BE FILLED WITH HAPPINESS.",
+        "> MAY YOU ALWAYS HAVE A REASON TO SMILE.",
+        "> MAY ALL YOUR DREAMS COME TRUE.",
+        "> MAY YOU FIND LOVE, PEACE AND SUCCESS.",
+        "> MAY YOU ALWAYS BE SURROUNDED BY PEOPLE WHO CARE.",
+        "> NO MATTER WHAT LIFE BRINGS, NEVER STOP SHINING.",
+        "> I HOPE YOU STAY HAPPY FOREVER.",
+        "> END OF MESSAGE..."
+    ];
+
+    const wishContainer = document.getElementById("wishes");
+
+    wishes.forEach((wish, index) => {
+        setTimeout(() => {
+            const line = document.createElement("div");
+            line.className = "wish-line";
+            line.innerText = wish;
+            wishContainer.appendChild(line);
+        }, index * 1300);
+    });
+
+    // Final message
+    setTimeout(() => {
+        document.getElementById("finalMessage").innerHTML =
+            '<div style="color:#ff3333;font-weight:bold;font-size:17px;">' +
+            'SYSTEM MESSAGE: KEEP SMILING FOREVER ❤️' +
+            '</div><br><div style="color:#00ff41;">' +
+            '> WISHING YOU A BEAUTIFUL FUTURE...<br>' +
+            '> GOODBYE, BIRTHDAY GIRL.' +
+            '</div><span class="cursor"></span>';
+    }, wishes.length * 1300);
+
+}, 11000);
+
+
+// Automatically go to Page 7
+setTimeout(() => {
+    window.location.href = "./page7.html";
+}, 27000);
+
+</script>
+
+</body>
+</html>
