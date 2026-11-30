@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>YUNA | A Little Surprise</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #ffdce9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+}
+
+/* 9:16 MOBILE SCREEN */
+
+.screen {
+    width: min(100vw, 56.25vh);
+    height: min(177.78vw, 100vh);
+    aspect-ratio: 9 / 16;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        160deg,
+        #ffeaf2,
+        #ffc4da,
+        #ffe6ef
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    color: #f06b9e;
+    animation: floatUp linear infinite;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.75;
+    }
+    85% {
+        opacity: 0.75;
+    }
+    100% {
+        transform: translateY(-115vh) rotate(40deg);
+        opacity: 0;
+    }
+}
+
+/* PASSWORD BOX */
+
+.content {
+    position: relative;
+    z-index: 2;
+    width: 85%;
+    padding: 35px 22px;
+    text-align: center;
+    background: rgba(255,255,255,0.72);
+    border: 2px solid white;
+    border-radius: 28px;
+    box-shadow: 0 10px 35px #d77da355;
+}
+
+.bow {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #d94f83;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #a65b79;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #f3b0cb;
+    background: #fff7fa;
+    border-radius: 15px;
+    text-align: center;
+    font-size: 17px;
+    outline: none;
+    color: #a64270;
+    margin-bottom: 18px;
+}
+
+input:focus {
+    border-color: #e982ac;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #e982ac;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+#error {
+    color: #d94f83;
+    font-size: 13px;
+    margin-top: 15px;
+    min-height: 18px;
+}
+
+.footer {
+    color: #bd6e91;
+    font-size: 12px;
+    margin-top: 22px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="screen">
+
+    <div class="content">
+
+        <div class="bow">🎀</div>
+
+        <h1>Hello YUNA!</h1>
+
+        <div class="subtitle">
+            Lassi has prepared a little surprise
+            for you... 💗
+            <br><br>
+            But first, you'll need a secret password!
+        </div>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter your secret password"
+            autocomplete="off"
+        >
+
+        <button onclick="checkPassword()">
+            Unlock Your Surprise ♡
+        </button>
+
+        <div id="error"></div>
+
+        <div class="footer">
+            A little surprise made just for you ✨
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* FLOATING HEART GENERATOR */
+
+const emojis = ["💗", "💕", "♡", "💖", "🎀"];
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML =
+        emojis[Math.floor(Math.random() * emojis.length)];
+
+    heart.style.left = Math.random() * 100 + "%";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+    const duration = 5 + Math.random() * 6;
+
+    heart.style.animationDuration = duration + "s";
+
+    document.getElementById("screen").appendChild(heart);
+
+    setTimeout(() => heart.remove(), duration * 1000);
+}
+
+setInterval(createHeart, 350);
+
+
+/* PASSWORD CHECK */
+
+function checkPassword() {
+
+    const enteredPassword =
+        document.getElementById("password").value;
+
+    if (enteredPassword === "LASSI_BKL") {
+
+        window.location.href = "page2.html";
+
+    } else {
+
+        document.getElementById("error").innerHTML =
+            "Oops! Wrong password. Try again, YUNA! 💗";
+
+    }
+}
+
+/* ENTER KEY SUPPORT */
+
+document.getElementById("password")
+.addEventListener("keypress", function(event) {
+
+    if (event.key === "Enter") {
+        checkPassword();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
