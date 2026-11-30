@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SECRET FILE - YUNA</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: black;
+    font-family: monospace;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.screen {
+    width: min(100vw, 56.25vh);
+    height: min(177.78vw, 100vh);
+    aspect-ratio: 9 / 16;
+    background: #000;
+    color: #00ff41;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.terminal {
+    width: 100%;
+}
+
+.heading {
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.6;
+    text-shadow: 0 0 12px #00ff41;
+    margin-bottom: 28px;
+}
+
+.line {
+    font-size: 14px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.cursor::after {
+    content: "▋";
+    animation: blink .5s infinite;
+}
+
+.loading-area {
+    margin-top: 35px;
+}
+
+.loading-title {
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.progress-bg {
+    height: 12px;
+    border: 1px solid #00ff41;
+    padding: 2px;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: #00ff41;
+    box-shadow: 0 0 12px #00ff41;
+}
+
+.percent {
+    text-align: right;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* PHOTO REVEAL */
+
+.photo-screen {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg,#ffe6ef,#ffc4da,#fff0f5);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 3;
+    padding: 20px;
+    text-align: center;
+}
+
+.photo-frame {
+    width: 85%;
+    height: 65%;
+    padding: 12px;
+    background: white;
+    border: 4px solid #f2a6c3;
+    border-radius: 14px;
+    box-shadow: 0 0 30px #e982ac;
+    transform: rotate(-2deg);
+    animation: photoAppear 0.8s ease;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.photo-caption {
+    color: #d94f83;
+    font-family: Georgia,serif;
+    font-size: 27px;
+    font-weight: bold;
+    margin-top: 28px;
+}
+
+.photo-subtitle {
+    color: #a65b79;
+    font-family: Georgia,serif;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+@keyframes photoAppear {
+    from {
+        opacity: 0;
+        transform: scale(.7) rotate(-8deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(-2deg);
+    }
+}
+
+/* FAILURE SCREEN */
+
+.failure-screen {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: black;
+    z-index: 5;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+    animation: flicker .15s infinite;
+}
+
+.failure-icon {
+    font-size: 85px;
+    margin-bottom: 30px;
+}
+
+.failure-title {
+    color: red;
+    font-size: 30px;
+    font-weight: bold;
+    line-height: 1.6;
+    text-shadow: 0 0 15px red;
+}
+
+.failure-subtitle {
+    color: #00ff41;
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+.glitch {
+    animation: glitch .12s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+@keyframes flicker {
+    0%,100% { opacity: 1; }
+    50% { opacity: .65; }
+}
+
+@keyframes glitch {
+    0% { transform: translateX(0); filter: none; }
+    25% { transform: translateX(4px); filter: hue-rotate(90deg); }
+    50% { transform: translateX(-4px); filter: invert(1); }
+    100% { transform: translateX(0); filter: none; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="screen">
+
+    <!-- HACKER TERMINAL -->
+
+    <div class="terminal" id="terminal">
+
+        <div class="heading">
+            > WE FOUND A SECRET FILE
+            INSIDE YOUR PHONE...
+        </div>
+
+        <div id="messages"></div>
+
+        <div class="loading-area" id="loadingArea">
+
+            <div class="loading-title">
+                OPENING YOUR SECRET FILE...
+            </div>
+
+            <div class="progress-bg">
+                <div class="progress" id="progress"></div>
+            </div>
+
+            <div class="percent" id="percent">0%</div>
+
+        </div>
+
+    </div>
+
+    <!-- PHOTO REVEAL -->
+
+    <div class="photo-screen" id="photoScreen">
+
+        <div class="photo-frame">
+            <img
+                src="PASTE_DIRECT_IMAGE_URL_HERE"
+                alt="YUNA's secret photo"
+            >
+        </div>
+
+        <div class="photo-caption">
+            SECRET FILE FOUND!
+        </div>
+
+        <div class="photo-subtitle">
+            TERI MAA KA BHOSDA FROM AMITABH BACHAAN💗
+        </div>
+
+    </div>
+
+    <!-- SYSTEM FAILURE -->
+
+    <div class="failure-screen" id="failureScreen">
+
+        <div class="failure-icon">💀</div>
+
+        <div class="failure-title">
+            SYSTEM IS<br>
+            FAILING!!!!
+        </div>
+
+        <div class="failure-subtitle">
+            CRITICAL ERROR DETECTED...
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const messages = document.getElementById("messages");
+const progress = document.getElementById("progress");
+const percent = document.getElementById("percent");
+const photoScreen = document.getElementById("photoScreen");
+const failureScreen = document.getElementById("failureScreen");
+const screen = document.getElementById("screen");
+
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+/* TERMINAL TYPING */
+
+async function typeLine(text) {
+
+    const line = document.createElement("div");
+    line.className = "line cursor";
+    messages.appendChild(line);
+
+    for (let i = 0; i < text.length; i++) {
+        line.textContent += text[i];
+        await sleep(25);
+    }
+
+    line.classList.remove("cursor");
+}
+
+/* 12 SECOND LOADING */
+
+async function startLoading() {
+
+    const start = Date.now();
+    const duration = 12000;
+
+    while (Date.now() - start < duration) {
+
+        const value = Math.min(
+            100,
+            Math.floor(((Date.now() - start) / duration) * 100)
+        );
+
+        progress.style.width = value + "%";
+        percent.textContent = value + "%";
+
+        await sleep(40);
+    }
+
+    progress.style.width = "100%";
+    percent.textContent = "100%";
+}
+
+/* MAIN SEQUENCE */
+
+async function startSequence() {
+
+    await sleep(700);
+
+    await typeLine("> UNKNOWN FILE DETECTED");
+    await typeLine("> FILE NAME: YUNA_SECRET.DAT");
+    await typeLine("> ENCRYPTION BYPASSED");
+    await typeLine("> OPENING YOUR SECRET FILE...");
+
+    document.getElementById("loadingArea").style.display = "block";
+
+    await startLoading();
+
+    // SHOW PHOTO FOR EXACTLY 10 SECONDS
+
+    document.getElementById("terminal").style.display = "none";
+    photoScreen.style.display = "flex";
+
+    await sleep(10000);
+
+    // BLACK SCREEN AND SYSTEM FAILURE
+
+    photoScreen.style.display = "none";
+    failureScreen.style.display = "flex";
+    screen.classList.add("glitch");
+
+    await sleep(4000);
+
+    // NEXT PAGE
+
+    window.location.href = "page6.html";
+}
+
+startSequence();
+
+</script>
+
+</body>
+</html>
