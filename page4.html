@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WARNING - SYSTEM HACKED</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: black;
+    color: #00ff41;
+    font-family: monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.screen {
+    width: min(100vw, 56.25vh);
+    height: min(177.78vw, 100vh);
+    aspect-ratio: 9 / 16;
+    background: #000;
+    position: relative;
+    overflow: hidden;
+    padding: 25px 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.terminal {
+    width: 100%;
+    text-align: left;
+    position: relative;
+    z-index: 2;
+}
+
+.warning {
+    text-align: center;
+    color: #00ff41;
+    font-family: monospace;
+    font-size: clamp(27px, 8vw, 40px);
+    font-weight: 900;
+    line-height: 1.5;
+    text-shadow: 0 0 12px #00ff41;
+    margin-bottom: 30px;
+    animation: flicker 0.15s infinite;
+}
+
+.warning span {
+    color: red;
+}
+
+.line {
+    font-size: 14px;
+    line-height: 2;
+    margin: 9px 0;
+    text-shadow: 0 0 8px #00ff41;
+    overflow-wrap: anywhere;
+}
+
+.cursor::after {
+    content: "▋";
+    animation: blink 0.5s infinite;
+}
+
+.loading-area {
+    margin-top: 25px;
+    display: none;
+}
+
+.loading-title {
+    font-size: 13px;
+    margin-bottom: 13px;
+    line-height: 1.7;
+}
+
+.progress-bg {
+    width: 100%;
+    height: 12px;
+    border: 1px solid #00ff41;
+    padding: 2px;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: #00ff41;
+    box-shadow: 0 0 10px #00ff41;
+}
+
+.loading-percent {
+    text-align: right;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.skull-screen {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: black;
+    z-index: 5;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.skull {
+    font-size: 110px;
+    filter: drop-shadow(0 0 20px red);
+    animation: skullGlitch 0.15s infinite;
+}
+
+.skull-text {
+    color: red;
+    font-size: 20px;
+    margin-top: 30px;
+    font-weight: bold;
+    text-shadow: 0 0 15px red;
+    animation: flicker 0.2s infinite;
+}
+
+.screen.glitch {
+    animation: screenGlitch 0.1s infinite;
+}
+
+.screen.glitch .terminal {
+    animation: textGlitch 0.15s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+@keyframes flicker {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+@keyframes screenGlitch {
+    0% { transform: translateX(0); filter: none; }
+    25% { transform: translateX(3px); filter: hue-rotate(90deg); }
+    50% { transform: translateX(-3px); filter: invert(1); }
+    100% { transform: translateX(0); filter: none; }
+}
+
+@keyframes textGlitch {
+    0% { transform: translate(0); }
+    25% { transform: translate(4px,-2px); }
+    50% { transform: translate(-4px,2px); }
+    100% { transform: translate(0); }
+}
+
+@keyframes skullGlitch {
+    0% { transform: translate(0); }
+    25% { transform: translate(5px,-3px) rotate(3deg); }
+    50% { transform: translate(-5px,3px) rotate(-3deg); }
+    100% { transform: translate(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="screen">
+
+    <div class="terminal" id="terminal">
+
+        <div class="warning">
+            WARNING<br>
+            <span>SYSTEM</span><br>
+            HAS BEEN<br>
+            HACKED
+        </div>
+
+        <div class="line">> INITIALIZING SYSTEM...</div>
+        <div class="line">> UNAUTHORIZED ACCESS DETECTED</div>
+        <div class="line">> ESTABLISHING CONNECTION...</div>
+
+        <div id="messages"></div>
+
+        <div class="loading-area" id="loadingArea">
+
+            <div class="loading-title" id="loadingTitle">
+                SCANNING DEVICE...
+            </div>
+
+            <div class="progress-bg">
+                <div class="progress" id="progress"></div>
+            </div>
+
+            <div class="loading-percent" id="loadingPercent">
+                0%
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="skull-screen" id="skullScreen">
+        <div class="skull">💀</div>
+        <div class="skull-text">SYSTEM DESTROYED</div>
+    </div>
+
+</div>
+
+<script>
+
+const messages = document.getElementById("messages");
+const loadingArea = document.getElementById("loadingArea");
+const progress = document.getElementById("progress");
+const loadingPercent = document.getElementById("loadingPercent");
+const loadingTitle = document.getElementById("loadingTitle");
+const screen = document.getElementById("screen");
+const skullScreen = document.getElementById("skullScreen");
+
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+/* HACKER TEXT */
+
+async function addLine(text) {
+    const line = document.createElement("div");
+    line.className = "line cursor";
+    messages.appendChild(line);
+
+    for (let i = 0; i < text.length; i++) {
+        line.textContent += text[i];
+        await sleep(22);
+    }
+
+    line.classList.remove("cursor");
+}
+
+/* LOADING BAR */
+
+async function startLoading(title, duration) {
+
+    loadingArea.style.display = "block";
+    loadingTitle.textContent = title;
+
+    const start = Date.now();
+
+    while (Date.now() - start < duration) {
+
+        const value = Math.min(
+            100,
+            Math.floor(((Date.now() - start) / duration) * 100)
+        );
+
+        progress.style.width = value + "%";
+        loadingPercent.textContent = value + "%";
+
+        await sleep(50);
+    }
+
+    progress.style.width = "100%";
+    loadingPercent.textContent = "100%";
+
+    await sleep(400);
+
+    loadingArea.style.display = "none";
+}
+
+/* MAIN SEQUENCE */
+
+async function startHackSequence() {
+
+    await sleep(3000);
+
+    await addLine("> FIREWALL BYPASSED");
+    await addLine("> ACCESS GRANTED");
+    await addLine("> STARTING DEVICE SCAN...");
+
+    await startLoading("SCANNING DEVICE...", 8000);
+
+    await addLine("> DEVICE SCAN COMPLETE");
+    await addLine("> ACCESSING FILE DIRECTORY...");
+    await addLine("> READING ALL FILES AND PHOTOS...");
+
+    await startLoading("READING FILES AND PHOTOS...", 8000);
+
+    await addLine("> DATA COLLECTION COMPLETE");
+    await addLine("> SYSTEM OVERRIDE...");
+    await addLine("> CRITICAL ERROR DETECTED!");
+
+    await sleep(1000);
+
+    /* FULL SCREEN GLITCH */
+
+    screen.classList.add("glitch");
+
+    await sleep(500);
+
+    skullScreen.style.display = "flex";
+
+    await sleep(5000);
+
+    /* NEXT PAGE */
+
+    window.location.href = "page5.html";
+}
+
+startHackSequence();
+
+</script>
+
+</body>
+</html>
