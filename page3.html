@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YUNA - Cutie's Birthday</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #ffdce9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+}
+
+.screen {
+    width: min(100vw, 56.25vh);
+    height: min(177.78vw, 100vh);
+    aspect-ratio: 9 / 16;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg,#ffeaf2,#ffc4da,#fff0f5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.3s;
+}
+
+.content {
+    text-align: center;
+    width: 100%;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+    transition: opacity 0.3s;
+}
+
+/* PHOTO FRAME */
+
+.photo-frame {
+    width: 175px;
+    height: 215px;
+    padding: 9px;
+    background: white;
+    margin: 0 auto 22px;
+    border: 3px solid #f5b1cc;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px #c65e8b55;
+    transform: rotate(-3deg);
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+h1 {
+    color: #d94f83;
+    font-size: 27px;
+    margin-bottom: 45px;
+}
+
+/* SQUARE LOADER */
+
+.loader-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.square-loader {
+    width: 85px;
+    height: 85px;
+    border: 7px solid #ffffff;
+    border-top: 7px solid #e982ac;
+    border-radius: 12px;
+    animation: rotate 2s linear infinite;
+    box-shadow: 0 0 15px #e982ac66;
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+.loading-text {
+    color: #bd648b;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+.percent {
+    color: #d94f83;
+    font-size: 17px;
+    margin-top: 10px;
+}
+
+/* BLACK GLITCH MODE */
+
+.screen.glitch-mode {
+    background: #000000;
+    animation: screenGlitch 0.15s infinite;
+}
+
+.glitch-mode .content {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.black-loader {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: #000;
+    z-index: 5;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.glitch-mode .black-loader {
+    display: flex;
+}
+
+.glitch-square {
+    width: 90px;
+    height: 90px;
+    border: 4px solid #fff;
+    position: relative;
+    animation: glitchRotate 0.5s steps(2) infinite;
+    box-shadow: 0 0 15px white;
+}
+
+.glitch-square::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border: 3px solid #ff1744;
+    animation: glitchOne 0.3s infinite;
+}
+
+.glitch-square::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border: 3px solid #00e5ff;
+    animation: glitchTwo 0.25s infinite;
+}
+
+@keyframes glitchRotate {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(90deg) skew(8deg); }
+    100% { transform: rotate(180deg); }
+}
+
+@keyframes glitchOne {
+    0% { transform: translate(0,0); }
+    25% { transform: translate(-5px,3px); }
+    50% { transform: translate(5px,-3px); }
+    100% { transform: translate(0,0); }
+}
+
+@keyframes glitchTwo {
+    0% { transform: translate(0,0); }
+    50% { transform: translate(5px,2px); }
+    100% { transform: translate(-4px,-2px); }
+}
+
+.glitch-text {
+    color: white;
+    font-family: monospace;
+    font-size: 16px;
+    margin-top: 30px;
+    animation: textFlicker 0.2s infinite;
+}
+
+.glitch-percent {
+    color: #ff1744;
+    font-family: monospace;
+    font-size: 23px;
+    margin-top: 15px;
+}
+
+@keyframes textFlicker {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.2; }
+}
+
+@keyframes screenGlitch {
+    0%,100% { filter: none; }
+    50% { filter: brightness(1.4); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="screen">
+
+    <div class="content">
+
+        <div class="photo-frame">
+            <img
+                src="PASTE_YOUR_DIRECT_IMAGE_LINK_HERE"
+                alt="YUNA"
+            >
+        </div>
+
+        <h1>CUTIE KA BIRTHDAY 🎀</h1>
+
+        <div class="loader-area">
+
+            <div class="square-loader"></div>
+
+            <div class="loading-text" id="loadingText">
+                Loading something special...
+            </div>
+
+            <div class="percent" id="percent">
+                0%
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- BLACK GLITCH SCREEN -->
+
+    <div class="black-loader">
+
+        <div class="glitch-square"></div>
+
+        <div class="glitch-text" id="glitchText">
+            SYSTEM LOADING...
+        </div>
+
+        <div class="glitch-percent" id="glitchPercent">
+            50%
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const screen = document.getElementById("screen");
+const percent = document.getElementById("percent");
+const glitchPercent = document.getElementById("glitchPercent");
+const loadingText = document.getElementById("loadingText");
+const glitchText = document.getElementById("glitchText");
+
+const startTime = Date.now();
+const totalDuration = 20000;
+
+function updateLoading() {
+
+    const elapsed = Date.now() - startTime;
+
+    const progress = Math.min(
+        100,
+        Math.floor((elapsed / totalDuration) * 100)
+    );
+
+    if (progress < 50) {
+
+        percent.innerText = progress + "%";
+
+    } else {
+
+        if (!screen.classList.contains("glitch-mode")) {
+            screen.classList.add("glitch-mode");
+        }
+
+        glitchPercent.innerText = progress + "%";
+        glitchText.innerText =
+            progress < 70
+            ? "SYSTEM GLITCH DETECTED..."
+            : "FINALIZING...";
+
+    }
+
+    if (progress >= 100) {
+
+        clearInterval(timer);
+
+        glitchPercent.innerText = "100%";
+
+        glitchText.innerText = "COMPLETE";
+
+        setTimeout(() => {
+            window.location.href = "page4.html";
+        }, 500);
+
+    }
+}
+
+const timer = setInterval(updateLoading, 50);
+
+</script>
+
+</body>
+</html>
